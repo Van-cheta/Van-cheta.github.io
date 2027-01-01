@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>怎样简单的联通你的个人数据库？ · Vanct&#39;s Blog</title>
+    <meta name="description" content="Research, Notes and Life">
+    <link rel="canonical" href="https://van-cheta.github.io/2027/01/01/datamanager/">
+    <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
+    <script src="/assets/js/theme.js?v=1798805960"></script>
+    <link rel="stylesheet" href="/assets/css/style.css?v=1798805960">
+
+      <script>
+  window.MathJax = {
+    tex: {
+      inlineMath: [['$', '$'], ['\\(', '\\)']],
+      displayMath: [['$$', '$$'], ['\\[', '\\]']],
+      processEscapes: true
+    },
+    options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'] }
+  };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">跳转到正文</a>
+    <div class="site-shell">
+      <header class="site-header">
+  <div class="site-brand">
+    <a class="site-title" href="/">Vanct&#39;s Blog</a>
+    <button class="theme-toggle" type="button" aria-label="切换到暗色模式" title="切换到暗色模式" aria-pressed="false" hidden>
+      <svg class="theme-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.7 13.1A8.8 8.8 0 0 1 10.9 3.3 8.8 8.8 0 1 0 20.7 13.1Z"/></svg>
+      <svg class="theme-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg>
+    </button>
+  </div>
+  <nav class="site-nav" aria-label="主导航">
+    <a href="/">首页</a>
+    <a href="/archive/">归档</a>
+    <a href="/about/">关于</a>
+  </nav>
+</header>
+
+      <main id="main-content" class="site-main" tabindex="-1">
+        <article class="post">
+  <header class="post-header">
+    <p class="post-meta">
+      <time datetime="2027-01-01T00:00:00+08:00">2027 年 1 月 1 日</time>
+
+        <span class="post-tags"><span>#分享</span></span>
+
+    </p>
+    <h1>怎样简单的联通你的个人数据库？</h1>
+
+  </header>
+  <div class="prose">
+    <h2 id="写在前面">写在前面</h2>
+<p><a href="https://idealclover.top/archives/648/">本文参考</a>。0成本，实现随时随地同步和归档你的想法。</p>
+
+<h2 id="背景">背景</h2>
+<p>在看了这篇博客后，我萌生了规划个人数据库的想法，于是我和GPT一拍即合，想着照抄博主的方案，但是苦于经费不足以及初期探索的需要，于是有了这样一个<strong>“丐版”</strong>的个人数据库，能实现电脑——手机——云服务器三端互通，一个简单的工作流程是这样的：吃饭的时候想到一个点子，于是我打开手机，在手机上直接提交我的想法，之后只要打开电脑就能实现我的想法自动保存到我的电脑以及云服务器上，后期随时查看。</p>
+
+<h3 id="你需要的">你需要的</h3>
+<p>一个agent工具，一个飞书账号，一个微软账号，一台电脑，一部手机。</p>
+
+<h3 id="下载的软件">下载的软件</h3>
+<p>手机：飞书。    电脑(Windows 11)：Obsidian，OneDrive</p>
+
+<h2 id="第一步构建pc端本地个人数据库">第一步：构建PC端本地个人数据库</h2>
+<p>先用Obsidian在PC端搭建起个人的一个数据库，这个软件本体挺简单的，但是有很多好用的插件，这些都可以让你的agent来辅助完成。尽可能减少你在归档信息等琐事上浪费的时间，人类只用专注于加工输入的文件然后进行输出就行了，至于过程我们则尽量减少人在其中的参与，也就是自动化了。</p>
+
+<figure>
+  <a data-preview="" href="/assets/images/datamanager/obsidian-folders.png">
+    <img src="/assets/images/datamanager/obsidian-folders.png" width="346" height="617" alt="Obsidian 知识库目录，分为 Inbox、Daily、PARA、Outputs 和 System" />
+  </a>
+  <figcaption>我的 Obsidian 目录，agent 生成的</figcaption>
+</figure>
+
+<p>我们要在Obsidian里面装上管理笔记的插件以及自动同步到Onedrive的插件，这个应该是基础功能的核心了，此外可以开启开机自启动，这些都可以让agent干活。</p>
+
+<figure>
+  <a data-preview="" href="/assets/images/datamanager/obsidian-plugins.png">
+    <img src="/assets/images/datamanager/obsidian-plugins.png" width="733" height="385" alt="Obsidian 中已启用的插件，包括 Dataview、LifeOS、Remotely Save、Templater 和 Zotero Annotations" />
+  </a>
+  <figcaption>这些是我装的插件，核心应该是 LifeOS 和 Remotely Save</figcaption>
+</figure>
+
+<p>总的来说，在这一步中，我们要合理规划好各种数据的安排和相互关系，一个理想的工作流程是这样的，比如我在Vanct的博客上看到了好的想法，于是把它<strong>直接复制</strong>放进我的INBOX里面（最简单标明信息来源的方式），并做一段评价，在今天的工作时间末尾我写的我的Daily时提一嘴表明我的想法。</p>
+
+<h2 id="第二步实现云端同步">第二步：实现云端同步</h2>
+<p>这里使用的是Onedrive，虽然给的空间比较小，但是这个应该是最方便的几个了，如果后续需要升级的话可以开通其他家的云服务，甚至你定时备份到网盘也行。这里用agent和他沟通就行了，备份私人数据还是很重要的，给你的数据一个温馨的家。</p>
+
+<h2 id="第三步实现手机记录传入pc">第三步：实现手机记录传入PC</h2>
+<p>这里使用的是飞书，在飞书多维表格里建[每日记录]，用手机填写心情、日记和打卡。创建飞书自建应用XX，授权它读取表格，写一个读取api的小脚本，设置每天自启动读取表格，保存到你的Obsidian知识库的目录下，这样就实现了手机到PC。</p>
+
+<h2 id="总结">总结</h2>
+<p>至此实现了三端汇总，但核心仍然需要电脑，少了电脑就跑不通，后续可以使用云平台来实现云-&gt;电脑，云-&gt;手机，从云出发的稳定性会好很多估计。综上吧，这个方法简单好用，起码实现了随想随记，并把数据归档的功能。</p>
+
+  </div>
+  <footer class="post-footer">
+    <a href="/">← 返回首页</a>
+  </footer>
+</article>
+
+  <dialog class="post-preview" aria-label="图片预览">
+    <button type="button" aria-label="关闭预览" autofocus>×</button>
+    <img alt="">
+  </dialog>
+  <script defer src="/assets/js/post-preview.js?v=1798805960"></script>
+
+      </main>
+      <footer class="site-footer">
+  <span>© 2027 Vanct</span>
+  <span>Powered by <a href="https://jekyllrb.com/">Jekyll</a> · <a href="https://pages.github.com/">GitHub Pages</a></span>
+</footer>
+
+    </div>
+
+  </body>
+</html>
